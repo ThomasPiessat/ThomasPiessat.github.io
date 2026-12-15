@@ -12,35 +12,35 @@ diskpart
 ```
 A window should open
 
-### List all the disk
+## List all the disk
 ```sh
 list disk
 ```
 <img src="/img/IT/USBFormat/listDisk.png" alt="List Disk"> 
 
-### Select the disk you want to clean
+## Select the disk you want to clean
 ```sh
-selec disk
+select disk
 ```
 <img src="/img/IT/USBFormat/selectDisk.png" alt="Select Disk"> 
 
-### Clean the disk
+## Clean the disk
 ```sh
 clean
 ```
 
-### Create partition 
+## Create partition 
 ```sh
 create partition primary
 ```
 
-### Format the disk (choose the format for your use)
+## Format the disk (choose the format for your use)
 ```sh
 format fs=fat32 quick
 ```
 <img src="/img/IT/USBFormat/formatDisk.png" alt="Format Disk"> 
 
-### Finally active the partition
+## Finally active the partition
 ```sh
 active
 ```

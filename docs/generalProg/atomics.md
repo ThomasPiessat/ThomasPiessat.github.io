@@ -4,7 +4,7 @@ The radioactive part of C++, std::atomic was added in C++11 as a way to declare 
 
 Since C++11 introduced std::thread as a standard language-provided way to spawn threads, it had to provide means to achieve well-defined behaviour when multiple threads read or write to the same object. Therefore, it added thread synchronisation primitives such as std::mutex and atomic variables in std::atomic. We will be looking at the latter today, where we will discuss the concept of atomicity and what data types could be made atomic in C++.
 
-#### What is an atomic operation?
+## What is an atomic operation?
 An atomic operation is an operation guaranteed to execute as a single unified transaction.
 
 When an atomic operation is executed on an object by a specific thread, no other threads can read or modify the object while the atomic operation is in progress. This means that other threads will only see the object before or after the operation — no intermediary state.

@@ -16,6 +16,10 @@ export default defineConfig({
     search: {
       provider: 'local'
     },
+    editLink: {
+      pattern: 'https://github.com/ThomasPiessat/ThomasPiessat.github.io/edit/master/docs/:path',
+      text: 'Edit this page on GitHub'
+    },
     lastUpdated: {
       text: 'Updated at',
       formatOptions: {

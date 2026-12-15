@@ -25,7 +25,7 @@ features:
     link: /generalProg/generalProg
   - icon: 🚀
     title: Git
-    details: Usefull commands for Git
+    details: Useful commands for Git
     link: /versionning/git
   - icon: 🎮
     title: Unreal Engine

@@ -9,7 +9,7 @@ Automatic Memory Management
 
 <img src="/img/UE/GarbageCollection/ReferenceCounting.png" alt="Reference Counting"> 
 
-## Usefull GC Commands
+## Useful GC Commands
 
 - Useful for debugging crashes and stress tests
 ```sh
