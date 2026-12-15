@@ -16,6 +16,6 @@ yarn docs:build
 ```
 
 ### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [VitePress Configuration Reference](https://vitepress.dev/reference/site-config), configured in `docs/.vitepress/config.js`.
 
 Just use it as a big note book
