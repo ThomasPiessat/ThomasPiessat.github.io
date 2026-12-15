@@ -11,6 +11,13 @@ Open **Command Prompt** as **Administrator**, then run:
 sfc /scannow
 ```
 
+## Restart to UEFI/BIOS Firmware
+Save your work, open **Command Prompt** or **Terminal** as **Administrator**, then run:
+```sh
+shutdown /r /fw /t 0
+```
+The computer will restart directly into the UEFI/BIOS firmware settings.
+
 ## Memory Check
 Run a memory diagnostic: (Can take a while)
 
