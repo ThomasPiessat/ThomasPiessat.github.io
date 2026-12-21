@@ -48,13 +48,48 @@ kill -9 <PID>           # forcer l'arrêt
 
 ## Réseau
 
+Afficher les interfaces réseau et leurs adresses :
 ```sh
-ip a                    # interfaces réseau et IP
-ss -tulpn               # ports en écoute (remplace netstat)
-curl -I https://exemple.com   # headers HTTP uniquement
+ip address
+```
+
+Lister les ports ouverts et les programmes qui les utilisent :
+```sh
+sudo ss -tulpn
+```
+
+Tester la connectivité réseau :
+```sh
 ping -c 4 8.8.8.8
-scp fichier.txt user@host:/chemin/
-ssh user@host -p 22
+curl -I https://exemple.com
+```
+
+`curl -I` affiche uniquement les en-têtes HTTP reçus.
+
+Transférer un fichier vers un serveur distant :
+```sh
+scp fichier.txt utilisateur@serveur:/chemin/distant/
+```
+
+Ouvrir une connexion SSH :
+```sh
+ssh utilisateur@serveur
+ssh utilisateur@serveur -p 22
+```
+
+- `utilisateur` : nom d’utilisateur sur le serveur distant.
+- `serveur` : nom DNS ou adresse IP du serveur.
+- `-p` : option pour indiquer le port SSH.
+- `22` : port SSH distant, utilisé par défaut.
+
+Le port peut être omis lorsqu’il utilise le port par défaut `22` :
+```sh
+ssh alice@192.168.1.10
+```
+
+Pour se connecter sur un autre port :
+```sh
+ssh alice@192.168.1.10 -p 2222
 ```
 
 ## Disque et espace
