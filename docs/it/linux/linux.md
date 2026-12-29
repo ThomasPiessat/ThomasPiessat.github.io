@@ -1,125 +1,125 @@
 # Linux
 
-## Navigation et fichiers
+## Navigation and files
 
-Se déplacer, lister et manipuler les fichiers/dossiers :
+Move around, list and manipulate files/folders:
 
 ```sh
-pwd                     # dossier courant
-ls -la                  # liste détaillée, fichiers cachés inclus
-cd /chemin/vers/dossier
-cp -r source/ dest/     # copie récursive
-mv ancien nouveau       # renommer / déplacer
-rm -rf dossier/         # suppression récursive (attention)
-find . -name "*.log"    # recherche par nom
-grep -rn "TODO" src/    # recherche de texte récursive, numéros de ligne
+pwd                     # current folder
+ls -la                  # detailed list, including hidden files
+cd /path/to/folder
+cp -r source/ dest/     # recursive copy
+mv old new              # rename / move
+rm -rf folder/          # recursive delete (careful)
+find . -name "*.log"    # search by name
+grep -rn "TODO" src/    # recursive text search, with line numbers
 ```
 
-## Permissions et propriétaire
+## Permissions and ownership
 
-Les permissions se lisent `rwx` pour owner / group / other.
+Permissions read as `rwx` for owner / group / other.
 
 ```sh
 chmod 755 script.sh        # rwxr-xr-x
-chmod +x script.sh         # rendre exécutable
-chown thomas:thomas file   # changer propriétaire et groupe
-sudo chown -R thomas:thomas dossier/
+chmod +x script.sh         # make executable
+chown thomas:thomas file   # change owner and group
+sudo chown -R thomas:thomas folder/
 ```
 
-## Gestion des paquets (Debian/Ubuntu)
+## Package management (Debian/Ubuntu)
 
 ```sh
 sudo apt update && sudo apt upgrade -y
 sudo apt install build-essential cmake git -y
 apt list --installed | grep cmake
-sudo apt remove <paquet>
+sudo apt remove <package>
 ```
 
-## Processus
+## Processes
 
-Voir, filtrer et arrêter des processus :
+View, filter and stop processes:
 
 ```sh
-ps aux | grep mon_process
-top                     # vue live CPU/RAM
-htop                    # équivalent amélioré (à installer)
-kill -9 <PID>           # forcer l'arrêt
+ps aux | grep my_process
+top                     # live CPU/RAM view
+htop                    # improved equivalent (needs installing)
+kill -9 <PID>           # force stop
 ```
 
-## Réseau
+## Network
 
-Afficher les interfaces réseau et leurs adresses :
+Show the network interfaces and their addresses:
 ```sh
 ip address
 ```
 
-Lister les ports ouverts et les programmes qui les utilisent :
+List the open ports and the programs using them:
 ```sh
 sudo ss -tulpn
 ```
 
-Tester la connectivité réseau :
+Test network connectivity:
 ```sh
 ping -c 4 8.8.8.8
-curl -I https://exemple.com
+curl -I https://example.com
 ```
 
-`curl -I` affiche uniquement les en-têtes HTTP reçus.
+`curl -I` only shows the HTTP headers received.
 
-Transférer un fichier vers un serveur distant :
+Transfer a file to a remote server:
 ```sh
-scp fichier.txt utilisateur@serveur:/chemin/distant/
+scp file.txt user@server:/remote/path/
 ```
 
-Ouvrir une connexion SSH :
+Open an SSH connection:
 ```sh
-ssh utilisateur@serveur
-ssh utilisateur@serveur -p 22
+ssh user@server
+ssh user@server -p 22
 ```
 
-- `utilisateur` : nom d’utilisateur sur le serveur distant.
-- `serveur` : nom DNS ou adresse IP du serveur.
-- `-p` : option pour indiquer le port SSH.
-- `22` : port SSH distant, utilisé par défaut.
+- `user`: username on the remote server.
+- `server`: DNS name or IP address of the server.
+- `-p`: option to specify the SSH port.
+- `22`: remote SSH port, used by default.
 
-Le port peut être omis lorsqu’il utilise le port par défaut `22` :
+The port can be omitted when it is the default port `22`:
 ```sh
 ssh alice@192.168.1.10
 ```
 
-Pour se connecter sur un autre port :
+To connect on another port:
 ```sh
 ssh alice@192.168.1.10 -p 2222
 ```
 
-## Disque et espace
+## Disk and space
 
 ```sh
-df -h                   # espace disque par partition
-du -sh dossier/         # taille d'un dossier
-du -sh * | sort -rh     # tri par taille décroissante dans le dossier courant
+df -h                   # disk space per partition
+du -sh folder/          # size of a folder
+du -sh * | sort -rh     # sort by decreasing size in the current folder
 ```
 
-## Services systemd
+## systemd services
 
-Gérer les services qui tournent en arrière-plan (utile pour un service Docker, une API, etc.) :
+Manage services running in the background (useful for a Docker service, an API, etc.):
 
 ```sh
 sudo systemctl status docker
 sudo systemctl start docker
-sudo systemctl enable docker   # démarrage automatique au boot
-journalctl -u docker -f        # logs live du service
+sudo systemctl enable docker   # start automatically at boot
+journalctl -u docker -f        # live logs of the service
 ```
 
-## Variables d'environnement
+## Environment variables
 
 ```sh
-export MY_VAR="valeur"          # définie pour la session courante
+export MY_VAR="value"           # set for the current session
 echo $MY_VAR
 env | grep MY_VAR
 ```
 
-Pour une variable persistante, l'ajouter dans `~/.bashrc` (ou `~/.profile`) puis :
+For a persistent variable, add it to `~/.bashrc` (or `~/.profile`), then:
 
 ```sh
 source ~/.bashrc
@@ -128,34 +128,34 @@ source ~/.bashrc
 ## Compression / archives
 
 ```sh
-tar -czvf archive.tar.gz dossier/     # créer une archive gzip
-tar -xzvf archive.tar.gz              # extraire
-zip -r archive.zip dossier/
+tar -czvf archive.tar.gz folder/      # create a gzip archive
+tar -xzvf archive.tar.gz              # extract
+zip -r archive.zip folder/
 unzip archive.zip
 ```
 
-## Cas d'usage : environnement de build C++ reproductible
+## Use case: reproducible C++ build environment
 
-Pour un projet CMake (type A056-Garmin), fixer les versions des outils de build sur toutes les machines évite le "ça compile chez moi" :
+For a CMake project (such as A056-Garmin), pinning the build tool versions on every machine avoids the "it compiles on my machine" problem:
 
 ```sh
-# Installer une chaîne de build C++ propre sur une VM/serveur Ubuntu neuf
+# Install a clean C++ build toolchain on a fresh Ubuntu VM/server
 sudo apt update
 sudo apt install -y build-essential cmake ninja-build git
 
-# Build hors-source, propre
+# Clean out-of-source build
 cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
 ## WSL (Windows Subsystem for Linux)
 
-Pratique pour utiliser un vrai environnement Linux sans quitter Windows.
+Handy for using a real Linux environment without leaving Windows.
 
 ```powershell
-wsl --list --verbose        # distributions installées + version WSL
-wsl --install -d Ubuntu     # installer Ubuntu
-wsl --shutdown               # arrêter toutes les distributions
+wsl --list --verbose        # installed distributions + WSL version
+wsl --install -d Ubuntu     # install Ubuntu
+wsl --shutdown               # stop all distributions
 ```
 
-Depuis WSL, le disque Windows est accessible sous `/mnt/c/...`, et Docker Desktop peut utiliser le backend WSL2 directement (voir page Docker).
+From WSL, the Windows disk is accessible under `/mnt/c/...`, and Docker Desktop can use the WSL2 backend directly (see the Docker page).

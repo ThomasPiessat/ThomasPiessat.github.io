@@ -5,18 +5,18 @@ The size of an empty class is not zero. It is ***1 byte*** generally. It is nonz
 ## FPS to MS
 1000/FPS = ms
 
-## Condition Ternaire :
+## Ternary condition :
 ```cpp
 bool b;
-int vrai;
-int faux;
-int c == b ? vrai : faux;
+int ifTrue;
+int ifFalse;
+int c == b ? ifTrue : ifFalse;
 ```
 
-## Nombre Octets :
+## Number of bytes :
 
 
-|      Type      |   Octet   |
+|      Type      |   Bytes   |
 |----------------|-----------|
 | int            |     4     |
 | long int       |     4     |

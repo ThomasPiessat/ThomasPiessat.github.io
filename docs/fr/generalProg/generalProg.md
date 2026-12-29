@@ -1,0 +1,15 @@
+# Programmation générale
+
+- 📄 [Notes](/fr/generalProg/notes)
+- 📄 [Patrons de conception](/fr/generalProg/designPattern)
+- 📄 [Référence](/fr/generalProg/reference)
+- 📄 [Standard du langage C++](/fr/generalProg/languageStandard)
+- 📄 [Pointeurs](/fr/generalProg/pointers)
+- 📄 [Initialisation de variables et de tableaux](/fr/generalProg/variable_ArrayInitialization)
+- 📄 [Optimisation des performances en C++](/fr/generalProg/performanceOptimization)
+- 📄 [Mémoire virtuelle](/fr/generalProg/virtualMemory)
+- 📄 [Utiliser les attributs en C++](/fr/generalProg/usingAttributes)
+- 📄 [Logging et débogage avancés en C++](/fr/generalProg/loggingDebugging)
+- 📄 [Les atomiques en C++](/fr/generalProg/atomics) 
+- 📄 [Multithreading et concurrence](/fr/generalProg/threadConcurrency) 
+- 📄 [Astuces pour C#](/fr/generalProg/trickCSharp)

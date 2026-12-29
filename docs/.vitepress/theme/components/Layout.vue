@@ -1,8 +1,17 @@
 <script setup>
+import { computed } from 'vue'
+import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import Versions from './Versions.vue'
 
 const { Layout } = DefaultTheme
+const { localeIndex } = useData()
+
+const messages = {
+  root: { job: 'Software Engineer', company: 'Working for LVCIM', about: 'About Me', aboutLink: '/aboutMe' },
+  fr: { job: 'Ingénieur logiciel', company: 'Je travaille chez LVCIM', about: 'À propos de moi', aboutLink: '/fr/aboutMe' }
+}
+const t = computed(() => messages[localeIndex.value] ?? messages.root)
 </script>
 
 <template>
@@ -10,10 +19,10 @@ const { Layout } = DefaultTheme
     <template #home-hero-before>
       <div class="shareCard">
         <h1 class="title">
-          <span>Thomas Piessat - Software Engineer</span>
+          <span>Thomas Piessat - {{ t.job }}</span>
         </h1>
         <p class="description">
-          Working for LVCIM 
+          {{ t.company }}
         </p>
         <ClientOnly>
           <Versions />
@@ -22,7 +31,7 @@ const { Layout } = DefaultTheme
         <nav class="button">
         <div class="button-container">
           <ul class="button-menu">
-            <li class="button-item"><a href="/aboutMe">About Me</a></li>
+            <li class="button-item"><a :href="t.aboutLink">{{ t.about }}</a></li>
           </ul>
         </div>
        </nav>

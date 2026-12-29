@@ -1,6 +1,6 @@
 # Docker
 
-## Vérifier l'installation
+## Check the installation
 
 ```sh
 docker --version
@@ -9,32 +9,32 @@ docker info
 
 ## Images
 
-Une image est un modèle en lecture seule ; un container est une instance en cours d'exécution d'une image.
+An image is a read-only template; a container is a running instance of an image.
 
 ```sh
-docker pull ubuntu:22.04        # télécharger une image
-docker images                   # lister les images locales
-docker rmi <image_id>           # supprimer une image
-docker build -t mon-app:latest .   # construire une image depuis un Dockerfile
+docker pull ubuntu:22.04        # download an image
+docker images                   # list local images
+docker rmi <image_id>           # delete an image
+docker build -t my-app:latest .   # build an image from a Dockerfile
 ```
 
-## Cycle de vie d'un container
+## Container lifecycle
 
 ```sh
-docker run -d --name mon-app -p 8080:80 mon-app:latest   # lancer en arrière-plan, port mappé
-docker ps                       # containers en cours
-docker ps -a                     # tous les containers, y compris arrêtés
-docker logs -f mon-app           # logs live
-docker exec -it mon-app bash     # ouvrir un shell dans le container
-docker stop mon-app
-docker start mon-app
-docker rm mon-app                # supprimer (container arrêté)
-docker rm -f mon-app              # forcer l'arrêt + suppression
+docker run -d --name my-app -p 8080:80 my-app:latest   # run in the background, mapped port
+docker ps                       # running containers
+docker ps -a                     # all containers, including stopped ones
+docker logs -f my-app           # live logs
+docker exec -it my-app bash     # open a shell in the container
+docker stop my-app
+docker start my-app
+docker rm my-app                # remove (stopped container)
+docker rm -f my-app              # force stop + remove
 ```
 
-## Dockerfile minimal
+## Minimal Dockerfile
 
-Exemple pour une app Node, mais la structure (base image → dépendances → code → commande de démarrage) est la même pour tout langage :
+Example for a Node app, but the structure (base image → dependencies → code → start command) is the same for any language:
 
 ```dockerfile
 FROM node:20-slim
@@ -50,12 +50,12 @@ EXPOSE 3000
 CMD ["node", "server.js"]
 ```
 
-## Dockerfile multi-stage (build C++/CMake)
+## Multi-stage Dockerfile (C++/CMake build)
 
-Utile pour compiler dans un environnement complet puis livrer une image finale légère, sans les outils de build :
+Useful for compiling in a full environment, then shipping a lightweight final image without the build tools:
 
 ```dockerfile
-# --- Stage 1 : build ---
+# --- Stage 1: build ---
 FROM ubuntu:22.04 AS build
 
 RUN apt-get update && apt-get install -y \
@@ -67,15 +67,15 @@ COPY . .
 RUN cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build --parallel
 
-# --- Stage 2 : image finale ---
+# --- Stage 2: final image ---
 FROM ubuntu:22.04
-COPY --from=build /src/build/mon_app /usr/local/bin/mon_app
-ENTRYPOINT ["/usr/local/bin/mon_app"]
+COPY --from=build /src/build/my_app /usr/local/bin/my_app
+ENTRYPOINT ["/usr/local/bin/my_app"]
 ```
 
 ## .dockerignore
 
-Évite d'envoyer des fichiers inutiles (et volumineux) dans le contexte de build :
+Avoids sending unnecessary (and large) files to the build context:
 
 ```
 .git
@@ -84,30 +84,30 @@ node_modules/
 *.log
 ```
 
-## Volumes et bind mounts
+## Volumes and bind mounts
 
-Un volume est géré par Docker (persistant, portable) ; un bind mount pointe directement vers un dossier de la machine hôte.
+A volume is managed by Docker (persistent, portable); a bind mount points directly to a folder on the host machine.
 
 ```sh
-docker volume create mes_donnees
-docker run -v mes_donnees:/data mon-app          # volume nommé
-docker run -v $(pwd)/src:/app/src mon-app         # bind mount (utile en dev, live reload)
+docker volume create my_data
+docker run -v my_data:/data my-app          # named volume
+docker run -v $(pwd)/src:/app/src my-app         # bind mount (useful in dev, live reload)
 docker volume ls
-docker volume rm mes_donnees
+docker volume rm my_data
 ```
 
-## Réseaux
+## Networks
 
 ```sh
-docker network create mon-reseau
+docker network create my-network
 docker network ls
-docker run --network mon-reseau --name db postgres
-docker run --network mon-reseau --name app mon-app   # "app" peut joindre "db" par son nom
+docker run --network my-network --name db postgres
+docker run --network my-network --name app my-app   # "app" can reach "db" by its name
 ```
 
 ## Docker Compose
 
-Pour orchestrer plusieurs containers ensemble (app + base de données par exemple) :
+To orchestrate several containers together (app + database, for example):
 
 ```yaml
 services:
@@ -116,7 +116,7 @@ services:
     ports:
       - "8080:80"
     environment:
-      - DATABASE_URL=postgresql://user:pass@db:5432/mabase
+      - DATABASE_URL=postgresql://user:pass@db:5432/mydb
     depends_on:
       - db
 
@@ -125,7 +125,7 @@ services:
     environment:
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=pass
-      - POSTGRES_DB=mabase
+      - POSTGRES_DB=mydb
     volumes:
       - db_data:/var/lib/postgresql/data
 
@@ -133,46 +133,46 @@ volumes:
   db_data:
 ```
 
-Commandes associées :
+Related commands:
 
 ```sh
-docker compose up -d          # démarre tous les services en arrière-plan
-docker compose down           # arrête et supprime les containers
-docker compose down -v        # + supprime les volumes
-docker compose logs -f app    # logs d'un service précis
-docker compose exec app bash  # shell dans un service
-docker compose build          # rebuild les images sans démarrer
+docker compose up -d          # start all services in the background
+docker compose down           # stop and remove the containers
+docker compose down -v        # + remove the volumes
+docker compose logs -f app    # logs of a specific service
+docker compose exec app bash  # shell in a service
+docker compose build          # rebuild the images without starting
 ```
 
-## Nettoyage
+## Cleanup
 
-Docker accumule vite des images et containers inutilisés :
+Docker quickly accumulates unused images and containers:
 
 ```sh
-docker system df              # espace disque utilisé par Docker
-docker system prune            # supprime containers arrêtés, réseaux et images non utilisés
-docker system prune -a --volumes   # nettoyage complet (attention, supprime aussi les volumes)
+docker system df              # disk space used by Docker
+docker system prune            # remove stopped containers, unused networks and images
+docker system prune -a --volumes   # full cleanup (careful, also removes volumes)
 ```
 
-## Cas d'usage : environnement de dev isolé et reproductible
+## Use case: isolated and reproducible dev environment
 
-Éviter d'installer des dépendances système directement sur la machine, et garantir que tout le monde compile dans le même environnement :
+Avoid installing system dependencies directly on the machine, and guarantee that everyone builds in the same environment:
 
 ```sh
-# Construire l'image de dev une fois
+# Build the dev image once
 docker build -t a056-dev -f Dockerfile.dev .
 
-# Lancer un shell dedans, avec le code source monté en bind mount
+# Start a shell in it, with the source code bind-mounted
 docker run -it --rm -v $(pwd):/src -w /src a056-dev bash
 
-# À l'intérieur du container : build normal
+# Inside the container: normal build
 cmake -B build -G Ninja && cmake --build build
 ```
 
-## Cas d'usage : stack locale pour tester une API + DB
+## Use case: local stack to test an API + DB
 
 ```sh
-docker compose up -d db          # ne démarrer que la base
-docker compose exec db psql -U user -d mabase   # inspecter la base directement
-docker compose up app             # lancer l'app au premier plan pour voir les logs
+docker compose up -d db          # start only the database
+docker compose exec db psql -U user -d mydb   # inspect the database directly
+docker compose up app             # run the app in the foreground to see the logs
 ```
