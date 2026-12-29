@@ -1,10 +1,10 @@
 ---
 prev:
   text: 'Unreal Engine'
-  link: '/unrealEngine/unrealengine'
+  link: '/UnrealEngine/unrealengine'
 ---
 # Profiling
 
-- 📄 [Command](/unrealEngine/global/profiling/command)
+- 📄 [Command](/UnrealEngine/global/profiling/command)
 
-- 📄 [Memory Profiling](/unrealEngine/global/profiling/memoryProfiling)
+- 📄 [Memory Profiling](/UnrealEngine/global/profiling/memoryProfiling)

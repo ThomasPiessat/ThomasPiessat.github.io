@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'Perforce'
-  link: '/perforce/perforce'
+  link: '/versionning/perforce/perforce'
 ---
 # Some useful Perforce commands
 ## Sync your files :

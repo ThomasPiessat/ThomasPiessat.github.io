@@ -9,4 +9,4 @@
 - 📁 [Disk](/it/disk/disk)
 - 📄 [Dotnet](/it/dotnet)
 - 📄 [GitHub Actions](/it/gitHubActions)
-- 📄 [DiskFormat](/it/diskFormat)
+- 📄 [DiskFormat](/it/disk/diskFormat)

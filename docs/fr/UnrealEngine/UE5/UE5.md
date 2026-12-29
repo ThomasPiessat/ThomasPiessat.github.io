@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'UnrealEngine'
-  link: '../unrealEngine'
+  link: '/fr/UnrealEngine/unrealengine'
 ---
 # UE5
 

@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'React'
-  link: '/react/react'
+  link: '/web/react/react'
 ---
 ## React Component
 

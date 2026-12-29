@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'UnrealEngine'
-  link: '../unrealEngine'
+  link: '/UnrealEngine/unrealengine'
 ---
 # UE4
 - 📄 [DebuggingTips](/UnrealEngine/UE4/debuggingTips)

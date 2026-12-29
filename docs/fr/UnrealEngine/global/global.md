@@ -1,11 +1,11 @@
 ---
 prev:
   text: 'UnrealEngine'
-  link: '/fr/UnrealEngine/unrealEngine'
+  link: '/fr/UnrealEngine/unrealengine'
 ---
 # Global
 - 📁 [Débogage](/fr/UnrealEngine/global/debug/debug)
-- 📁 [Profiling](/fr/unrealEngine/global/profiling/profiling)
+- 📁 [Profiling](/fr/UnrealEngine/global/profiling/profiling)
 - 📄 [Général](/fr/UnrealEngine/global/general)
 - 📄 [Générer les fichiers de projet](/fr/UnrealEngine/global/generateProjectFile)
 - 📄 [Classe template](/fr/UnrealEngine/global/templateClass)

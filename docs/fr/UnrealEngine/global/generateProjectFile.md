@@ -1,6 +1,6 @@
 # Générer les fichiers de projet
 
-[Télécharger GenerateFiles.bat](/downloads/GenerateFiles.bat)
+<a href="/downloads/GenerateFiles.bat" download>Télécharger GenerateFiles.bat</a>
 
 ::: danger METTRE À JOUR LE FICHIER
 Mettez à jour le chemin du projet et le chemin du moteur

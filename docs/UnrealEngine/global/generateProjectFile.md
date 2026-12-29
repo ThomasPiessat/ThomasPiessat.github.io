@@ -1,6 +1,6 @@
 # Generate Project File
 
-[Download GenerateFiles.bat](/downloads/GenerateFiles.bat)
+<a href="/downloads/GenerateFiles.bat" download>Download GenerateFiles.bat</a>
 
 ::: danger UPDATE FILE
 Update the project path and the engine path

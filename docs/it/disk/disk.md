@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'IT'
-  link: './it'
+  link: '/it/it'
 ---
 # DISK
 

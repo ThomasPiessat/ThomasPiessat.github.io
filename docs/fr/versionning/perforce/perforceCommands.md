@@ -1,7 +1,7 @@
 ---
 prev:
   text: 'Perforce'
-  link: '/fr/perforce/perforce'
+  link: '/fr/versionning/perforce/perforce'
 ---
 # Quelques commandes Perforce utiles
 ## Synchroniser vos fichiers :

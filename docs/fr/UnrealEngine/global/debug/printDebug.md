@@ -5,7 +5,7 @@ prev:
 ---
 # Afficher des messages de débogage dans UE4
 ```cpp
-// https://wiki.unrealengine.com/Logs,_Printing_Messages_To_Yourself_During_Runtime#Related_Tutorial
+// https://unrealcommunity.wiki/logging-lgpidy6i
 GEngine-&gt;AddOnScreenDebugMessage(-1, 5.f, FColor::White, TEXT("This message will appear on the screen!"))
 ```
 
