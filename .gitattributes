@@ -1,0 +1,2 @@
+# Windows batch files need CRLF, including when CI checks them out on Linux
+*.bat text eol=crlf
